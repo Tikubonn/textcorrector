@@ -1,0 +1,52 @@
+
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "textcorrector"
+version = "0.1.0"
+dependencies = [
+  "janome>=0.5.0",
+  "opensafer@git+https://github.com/tikubonn/opensafer.git"
+]
+requires-python = ">=3.12"
+authors = [
+  {name = "tikubonn"}
+]
+maintainers = [
+  {name = "tikubonn"}
+]
+description = "It provides a typo correction function that does not rely on deep learning."
+readme = "README.md"
+license = "AGPL-3.0"
+license-files = ["LICEN[CS]E"]
+keywords = []
+classifiers = [
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.12",
+  "Development Status :: 5 - Production/Stable"
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.4.2",
+  "requests>=2.32.5"
+]
+
+[project.urls]
+Homepage = "https://github.com/tikubonn/textcorrector"
+Documentation = "https://github.com/tikubonn/textcorrector/README.md"
+Repository = "https://github.com/tikubonn/textcorrector.git"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[project.scripts]
+textcorrector = "textcorrector_script.text_corrector:main"
+textcorrector-server = "textcorrector_script.text_corrector_server:main"
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+addopts = ["-v"]
+log_level = "DEBUG"

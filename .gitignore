@@ -1,0 +1,4 @@
+.pytest_cache
+src/textcorrector.egg-info
+build
+NOTE.txt
